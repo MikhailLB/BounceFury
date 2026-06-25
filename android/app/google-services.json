@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "898615624125",
+    "project_id": "bouncefury-fbe62",
+    "storage_bucket": "bouncefury-fbe62.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:898615624125:android:fa819b86ac71ea11e692d4",
+        "android_client_info": {
+          "package_name": "com.furybounce.bouncefury"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCl30DMwkZDT0MuuxyBx2t1USqsUKssKhs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
