@@ -20,6 +20,9 @@ android/key.properties
 *.jks
 *.keystore
 
+# Firebase config — NEVER commit; pull from the Firebase console.
+android/app/google-services.json
+
 # iOS
 ios/Flutter/App.framework
 ios/Flutter/Flutter.framework

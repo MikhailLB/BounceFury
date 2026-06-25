@@ -1,12 +1,33 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'screens/splash_screen.dart';
+
+import 'gateway/boot_gateway.dart';
+import 'portal/marketing_tracker.dart';
+import 'portal/net_sensor.dart';
+import 'portal/push_bridge.dart';
+import 'portal/relay_client.dart';
+import 'portal/transport.dart';
+import 'portal/vault.dart';
 import 'utils/app_colors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Allow all orientations on splash; locked to portrait after via SplashScreen
+  // Firebase + App Check are best-effort during local dev. If the
+  // google-services.json hasn't landed yet, we silently skip — the
+  // boot gateway will still drive the arcade side correctly.
+  try {
+    await Firebase.initializeApp();
+    await FirebaseAppCheck.instance.activate(
+      androidProvider: kDebugMode
+          ? AndroidProvider.debug
+          : AndroidProvider.playIntegrity,
+    );
+  } catch (_) {}
+
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
@@ -23,11 +44,40 @@ void main() async {
     ),
   );
 
-  runApp(const BounceFuryApp());
+  await transport.warmUp();
+
+  final vault = Vault();
+  await vault.open();
+
+  final sensor = NetSensor();
+  final tracker = MarketingTracker();
+  final relay = RelayClient(vault);
+  final push = PushBridge(vault);
+
+  runApp(BounceFuryApp(
+    vault: vault,
+    sensor: sensor,
+    tracker: tracker,
+    relay: relay,
+    push: push,
+  ));
 }
 
 class BounceFuryApp extends StatelessWidget {
-  const BounceFuryApp({super.key});
+  final Vault vault;
+  final NetSensor sensor;
+  final MarketingTracker tracker;
+  final RelayClient relay;
+  final PushBridge push;
+
+  const BounceFuryApp({
+    super.key,
+    required this.vault,
+    required this.sensor,
+    required this.tracker,
+    required this.relay,
+    required this.push,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +107,13 @@ class BounceFuryApp extends StatelessWidget {
           },
         ),
       ),
-      home: const SplashScreen(),
+      home: BootGateway(
+        vault: vault,
+        sensor: sensor,
+        tracker: tracker,
+        relay: relay,
+        push: push,
+      ),
     );
   }
 }
