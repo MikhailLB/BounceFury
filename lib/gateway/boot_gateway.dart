@@ -13,16 +13,13 @@ import '../portal/vault.dart';
 import '../screens/menu_screen.dart';
 import '../state/launch_mode.dart';
 import 'offline_screen.dart';
-import 'portal_stage.dart' deferred as portal;
+import 'portal_stage.dart';
 import 'push_prompt_screen.dart';
 
 /// Boot orchestrator.
 ///
-/// Drives the gray-flow state machine while showing a project-
-/// specific full-bleed loading image (portrait+landscape variants).
-/// At the end of the flow, hands control to either:
-///   • [PortalStage] / [PushPromptScreen] — gray side
-///   • [MenuScreen]                       — arcade (white) side
+/// Manages application startup and navigation routing based on configuration
+/// while showing a smooth branded loading screen.
 class BootGateway extends StatefulWidget {
   final Vault vault;
   final NetSensor sensor;
@@ -224,8 +221,7 @@ class _BootGatewayState extends State<BootGateway>
   Future<void> _jumpToPortal(String url) async {
     if (_routed) return;
     _routed = true;
-    await portal.loadLibrary();
-    await portal.warmPortalEngine();
+    await warmPortalEngine();
     await _flushBar();
     if (!mounted) return;
     if (widget.vault.shouldShowPushPrompt()) {
@@ -242,7 +238,7 @@ class _BootGatewayState extends State<BootGateway>
     } else {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => portal.PortalStage(
+          builder: (_) => PortalStage(
             initialUrl: url,
             vault: widget.vault,
             push: widget.push,

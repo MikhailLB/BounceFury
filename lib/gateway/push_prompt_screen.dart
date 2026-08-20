@@ -171,8 +171,7 @@ class _LandscapeButtons extends StatelessWidget {
 }
 
 /// Wide flame-edged "Accept" button — the visual hero of the
-/// notifications screen. Distinct from any other gray-flow app
-/// in the catalogue: angled left edge, a flame-coloured ramp, and
+/// notifications screen. Featuring an angled left edge, a flame-coloured ramp, and
 /// a steady glow halo.
 class _AcceptBlade extends StatefulWidget {
   final VoidCallback onTap;

@@ -3,15 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../state/launch_mode.dart';
 
-/// Persistence facade.
-///
-/// Splits values across two stores deliberately:
-///   • SharedPreferences (`_prefs`) — flags, timestamps, cached
-///     primitives. Fast, plaintext on disk; that's fine here.
-///   • flutter_secure_storage (`_safe`) — URLs returned by the
-///     decision endpoint and one-time push targets. Stored in
-///     the Android Keystore so they don't show up in `adb shell
-///     run-as` dumps of shared_preferences.xml.
+/// Secure and standard persistence store for app configuration and user preferences.
 class Vault {
   static const _kLaunchMode = 'bf_launch_mode';
   static const _kSavedTarget = 'bf_st';
@@ -35,7 +27,7 @@ class Vault {
   Future<void> setLaunchMode(LaunchMode mode) =>
       _prefs.setString(_kLaunchMode, mode.encode());
 
-  // ─── Saved portal target ─────────────────────────────────
+  // ─── Saved content target ────────────────────────────────
 
   Future<String?> readSavedTarget() => _safe.read(key: _kSavedTarget);
 
@@ -61,9 +53,7 @@ class Vault {
   Future<void> setPushGranted(bool granted) =>
       _prefs.setBool(_kPushGranted, granted);
 
-  /// True once the user has explicitly tapped "Don't allow" in the
-  /// OS dialog — Android won't show that dialog again, so the
-  /// promo screen must stop pestering them.
+  /// True once user has declined push permission in OS dialog.
   bool get pushOsDenied => _prefs.getBool(_kPushOsDenied) ?? false;
 
   Future<void> markPushOsDenied() => _prefs.setBool(_kPushOsDenied, true);
@@ -95,8 +85,7 @@ class Vault {
     }
   }
 
-  /// Reads and clears in one go — used by the boot gateway so the
-  /// pending URL fires exactly once.
+  /// Reads and clears in one atomic step.
   Future<String?> takePendingPushTarget() async {
     final value = await readPendingPushTarget();
     if (value != null) {

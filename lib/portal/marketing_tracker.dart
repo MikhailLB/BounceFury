@@ -9,17 +9,7 @@ import '../env/app_facade.dart';
 import '../env/marketing_keys.dart';
 import 'transport.dart';
 
-/// Wraps the AppsFlyer SDK with three pieces of behaviour the
-/// relay payload depends on:
-///
-/// 1. Captures `onInstallConversionData`, `onAppOpenAttribution`,
-///    and the OneLink deep-link callback.
-/// 2. When the first conversion callback returns "Organic" (which
-///    AppsFlyer occasionally does for paid installs on a fresh
-///    boot), waits a few seconds and re-fetches via the GCD REST
-///    endpoint; whichever payload arrives second wins.
-/// 3. Assembles a merged JSON body for the relay POST, preserving
-///    every field the backend wants (don't filter, don't rename).
+/// Service managing attribution callbacks, deep-linking, and metadata payload aggregation.
 class MarketingTracker {
   AppsflyerSdk? _sdk;
 
@@ -32,7 +22,7 @@ class MarketingTracker {
 
   bool _started = false;
 
-  /// Wires up callbacks and starts the SDK. Idempotent.
+  /// Initializes callbacks and activates the analytics SDK. Idempotent.
   Future<void> start() async {
     if (_started) return;
     _started = true;
@@ -87,20 +77,18 @@ class MarketingTracker {
     );
   }
 
-  /// Awaits the install-conversion-data callback. Returns an empty
-  /// map on timeout — callers should treat that as "no attribution
-  /// captured" and continue without it.
+  /// Awaits install attribution callback.
   Future<Map<String, dynamic>> awaitInstall(Duration limit) async {
     return _installSignal.future
         .timeout(limit, onTimeout: () => <String, dynamic>{});
   }
 
-  /// Awaits the deep-link callback. Returns void on timeout.
+  /// Awaits deep-link resolution callback.
   Future<void> awaitDeepLink(Duration limit) async {
     await _deepLinkSignal.future.timeout(limit, onTimeout: () {});
   }
 
-  /// Returns the AppsFlyerUID, or null if the SDK isn't ready.
+  /// Returns AppsFlyer device UID if initialized.
   Future<String?> deviceUid() async {
     if (_sdk == null) return null;
     try {
@@ -110,10 +98,7 @@ class MarketingTracker {
     }
   }
 
-  /// Assembles the JSON body posted to the relay endpoint. Order
-  /// matters: install payload first (highest priority), then deep
-  /// link, then resume — only filling gaps without overwriting.
-  /// Device-side fields are always set last and always overwrite.
+  /// Assembles request payload for remote configuration dispatch.
   Future<Map<String, dynamic>> assembleRelayPayload({
     required String locale,
     String? pushToken,

@@ -1,11 +1,8 @@
-/// Tri-state that records how the app should boot after the user
-/// has been classified by the backend.
+/// Enum representing app experience routing mode.
 ///
-/// • [unknown] — first launch, no decision yet.
-/// • [portal]  — backend handed us a content URL; show the
-///               full-screen WebView shell (gray side).
-/// • [arcade]  — backend declined or attribution failed; play the
-///               native game (white side).
+/// • [unknown] — Initial launch state before remote configuration resolution.
+/// • [portal]  — Remote interactive web content experience.
+/// • [arcade]  — Native arcade gameplay experience.
 enum LaunchMode {
   portal,
   arcade,

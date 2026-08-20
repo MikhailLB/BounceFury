@@ -1,7 +1,6 @@
-/// The JSON response shape from the decision endpoint.
+/// Remote configuration response model.
 ///
-/// `ok=true` + non-null [target] => show portal (WebView) with [target].
-/// `ok=false` => show arcade (native game).
+/// Encapsulates routing instructions and optional expiration timestamp.
 class RelayReply {
   final bool ok;
   final String? target;

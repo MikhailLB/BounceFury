@@ -2,15 +2,7 @@ import 'dart:io';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-/// Connectivity probe with the pitfalls-checklist fixes baked in:
-///
-/// • VPN, ethernet, bluetooth and "other" are treated as real
-///   connectivity (a plain wifi/mobile filter falsely flags VPN
-///   users as offline for the few hundred ms that the tunnel takes
-///   to come up).
-/// • DNS lookup uses a 7-second ceiling so VPN tunnels with slow
-///   DNS resolution don't trip a false-negative — real "no route"
-///   cases still throw a SocketException instantly.
+/// Network connectivity probe checking active network interfaces and DNS reachability.
 class NetSensor {
   static const Set<ConnectivityResult> _realInterfaces = {
     ConnectivityResult.wifi,

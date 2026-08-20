@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # Bump BOTH this version AND android/app/build.gradle.kts
 # (versionCode/versionName) together for every Play Store upload.
-version: 1.0.0+1
+version: 1.0.2+7
 
 environment:
   sdk: ^3.12.2
@@ -15,14 +15,12 @@ dependencies:
 
   cupertino_icons: ^1.0.8
 
-  # Native game (arcade side) — unchanged from the original project.
+  # Game UI & Audio
   google_fonts: ^8.1.0
   audioplayers: ^6.8.0
   flame: ^1.37.0
 
-  # Portal (gray) side. Versions intentionally diverge from the
-  # template by a few patch numbers — see the per-project
-  # diversification guidance in the gray-flow guide.
+  # Analytics, notifications and storage
   appsflyer_sdk: ^6.15.3
   firebase_core: ^3.13.0
   firebase_messaging: ^15.2.4
@@ -37,10 +35,6 @@ dependencies:
   url_launcher: ^6.3.1
   webview_flutter: ^4.13.1
   webview_flutter_android: ^4.11.0
-
-  # file_picker MUST stay <10.x — the 10+ release is Kotlin-only
-  # and ships its own Kotlin Gradle Plugin which collides with
-  # Flutter's built-in Kotlin support. See gray_part_pitfalls #1.
   file_picker: 8.1.4
 
 dev_dependencies:

@@ -30,8 +30,7 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        // Required by flutter_local_notifications 18.x — gives us
-        // java.time.* on API 24-25. See gray_part_pitfalls #5.
+        // Core library desugaring for Java time APIs on earlier Android levels.
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

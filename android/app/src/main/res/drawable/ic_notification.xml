@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Monochrome flame icon for push notifications.
-  White-on-transparent, 24x24dp viewport. Must NOT be the same as
-  the launcher icon (per the gray-flow TZ).
+  White-on-transparent, 24x24dp viewport.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

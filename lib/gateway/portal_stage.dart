@@ -16,25 +16,16 @@ import '../portal/vault.dart';
 import 'offline_screen.dart';
 
 /// Optional pre-warm hook called by the boot gateway right before
-/// it constructs the stage. Cheap on Android — kept for parity with
-/// projects that pre-init the WebView engine here.
+/// constructing the screen.
 Future<void> warmPortalEngine() async {}
 
-/// Full-screen WebView shell that hosts the gray-side content URL.
+/// Full-screen interactive WebView widget.
 ///
-/// Notable details (lifted from the pitfalls checklist, do not
-/// remove without re-checking the corresponding pitfall):
-///   • Connectivity stream is *debounced* by 800ms before routing
-///     to the offline screen — VPN handoffs flap for a few hundred
-///     ms and would otherwise cause a flash to the no-internet UI.
-///   • `onWebResourceError` immediately raises the loading shroud
-///     so the native Android error page (the chrome-dino-style
-///     "Webpage not available" view) is never visible.
-///   • `scrollIntoView` uses `behavior:'auto'` — never `smooth` —
-///     because smooth scroll fights the keyboard animation on
-///     several OEM WebViews.
-///   • `_softenSafeAreaCss` guard `kbOpen()` prevents re-applying
-///     viewport-fit while the soft keyboard is animating.
+/// Features:
+///   • Debounced connectivity monitoring (800ms) to avoid transient offline UI blips.
+///   • Error handling with immediate visual loading state.
+///   • Automatic viewport fit and safe area adjustment.
+///   • Direct scroll behavior for on-screen keyboard alignment.
 class PortalStage extends StatefulWidget {
   final String initialUrl;
   final Vault vault;

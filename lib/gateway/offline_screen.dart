@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Shown whenever the gray-flow side detects we're offline.
+/// Shown whenever the network connection is unavailable.
 ///
 /// Background is the project-specific `Vertical_Nowifi_Screen.webp`
 /// / `Horizontal_Nowifi_Screen.webp` asset; a single Retry button

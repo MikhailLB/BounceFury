@@ -9,24 +9,15 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'transport.dart';
 import 'vault.dart';
 
-/// Top-level entry the FlutterEngine calls from the OS isolate
-/// when a push lands in the background. Must be a free function
-/// annotated with `vm:entry-point` so tree-shaking keeps it.
+/// Top-level background message handler invoked by FlutterEngine.
 @pragma('vm:entry-point')
 Future<void> _arrivedInBackground(RemoteMessage message) async {
-  // OS displays the system notification — nothing else to do here.
+  // Handled by platform notification manager.
 }
 
 typedef PushUrlHandler = void Function(String url);
 
-/// Firebase Messaging + flutter_local_notifications wrapper.
-///
-/// Push URL routing rules (intentional, per spec):
-///   • App killed when tap arrives → persist URL in vault,
-///     boot gateway reads it on next launch.
-///   • App backgrounded when tap arrives → fire [onPushTarget] live.
-///   • App foregrounded when push arrives → render a local
-///     notification; tap → fire [onPushTarget] live.
+/// Push notification service managing FCM and local alert presentations.
 class PushBridge {
   static const String channelId = 'bf_alerts_v1';
   static const String channelName = 'Bounce Fury Alerts';
